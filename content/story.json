@@ -1,0 +1,349 @@
+{
+  "schema_version": 1,
+  "title": "夜班",
+  "subtitle": "SHIFT / 一次换班，两种真相",
+  "entry": "S1",
+  "lenses": {
+    "night": { "name": "夜班 · 林", "hint": "22:40 之前，灯还亮着。" },
+    "day": { "name": "早班 · 许", "hint": "06:15 之后，天会亮。" }
+  },
+  "prologues": [
+    { "speaker": "旁白", "text": "河川站的失物招领处，只有一张桌子、一盏灯，和一本交班簿。" },
+    { "speaker": "旁白", "text": "夜班的人在末班车后下班；早班的人在天亮前来接手。" },
+    { "speaker": "旁白", "text": "他们从不碰面。今晚也一样。" },
+    { "speaker": "提示", "text": "按 Shift 切换视角。同一张桌子，在两个人眼里并不一样。" }
+  ],
+  "scenes": [
+    {
+      "id": "S1",
+      "title": "第一章 · 末班车之后",
+      "background": "station",
+      "entry_lines": {
+        "night": [
+          { "speaker": "旁白", "text": "22:47。末班车开走了。林把最后一张失物标签贴好。" },
+          { "speaker": "林", "text": "录音机、旧车票、一封没寄的信。都是今天留下的。" },
+          { "speaker": "旁白", "text": "交班簿上还空着一行。他得写下点什么，才能让早班的人看懂。" }
+        ],
+        "day": [
+          { "speaker": "旁白", "text": "06:12。许提前到了。灯还亮着，桌上却比昨夜多了一样东西。" },
+          { "speaker": "许", "text": "他说过会留下线索。可从哪里读起？" },
+          { "speaker": "旁白", "text": "交班簿上有一行字，墨迹还没干。" }
+        ]
+      },
+      "objects": [
+        {
+          "id": "recorder",
+          "art": "recorder",
+          "pos": [690, 470],
+          "size": [175, 132],
+          "lens": "night",
+          "label": "录音机",
+          "requires": {},
+          "effects": { "found_recorder": true },
+          "response": [
+            { "speaker": "旁白", "text": "磁带倒到头，里面是雨声，还有一句话：『如果你先走，就把这个留给早上的人。』" }
+          ],
+          "hint": "桌子左边那台旧机器。"
+        },
+        {
+          "id": "ticket",
+          "art": "ticket",
+          "pos": [1030, 468],
+          "size": [155, 118],
+          "lens": "night",
+          "label": "旧车票",
+          "requires": {},
+          "effects": { "found_ticket": true },
+          "response": [
+            { "speaker": "旁白", "text": "河川到海城，单程。日期是被划掉又重写的。" },
+            { "speaker": "旁白", "text": "背面用铅笔写着：『下午三点，我在站台。』" }
+          ],
+          "hint": "贴着标签的那张纸。"
+        },
+        {
+          "id": "letter_night",
+          "art": "envelope",
+          "pos": [1260, 464],
+          "size": [168, 126],
+          "lens": "night",
+          "label": "没寄的信",
+          "requires": { "found_ticket": true },
+          "effects": { "read_letter_night": true },
+          "response": [
+            { "speaker": "旁白", "text": "信封没封口。里面只有一句：『我没有等到你。但我不怪你。』" },
+            { "speaker": "林", "text": "……那我把话说清楚，别让他再猜。" }
+          ],
+          "hint": "先看懂车票上的时间，你才会明白这封信在回应什么。"
+        },
+        {
+          "id": "log_day",
+          "art": "notice",
+          "pos": [860, 466],
+          "size": [170, 128],
+          "lens": "day",
+          "label": "交班簿",
+          "requires": {},
+          "effects": { "read_log": true },
+          "response": [
+            { "speaker": "旁白", "text": "昨夜那行写着：『录音机请交给早上的人。别问我是谁。』" },
+            { "speaker": "许", "text": "别问你是谁。好，那我先听。" }
+          ],
+          "hint": "桌子中央那本摊开的本子。"
+        },
+        {
+          "id": "cup_day",
+          "art": "cup",
+          "pos": [1090, 474],
+          "size": [150, 112],
+          "lens": "day",
+          "label": "凉掉的茶",
+          "requires": { "read_log": true },
+          "effects": { "found_receipt": true },
+          "response": [
+            { "speaker": "旁白", "text": "杯底压着一张小票：『河川站失物招领处 · 录音机编号 0417。』" },
+            { "speaker": "许", "text": "编号。他在替我写一个可以查到的名字。" }
+          ],
+          "hint": "先读交班簿，你才知道该在杯子里找什么。"
+        },
+        {
+          "id": "postcard_day",
+          "art": "postcard",
+          "pos": [1290, 470],
+          "size": [162, 122],
+          "lens": "day",
+          "label": "明信片",
+          "requires": { "found_receipt": true, "found_recorder": true },
+          "effects": { "read_postcard": true },
+          "response": [
+            { "speaker": "旁白", "text": "海城的日落。背面写着：『我没有先走。我在月台等到了末班车。』" },
+            { "speaker": "许", "text": "原来两个人都以为对方先走了。" }
+          ],
+          "hint": "夜班听过的那句话，和早班找到的编号，指向同一件东西。"
+        }
+      ],
+      "resolutions": [
+        {
+          "id": "write_clear",
+          "label": "把真相写进交班簿",
+          "requires": { "read_letter_night": true, "read_postcard": true },
+          "effects": { "final_intent": "clear" },
+          "response": [
+            { "speaker": "许", "text": "我写下：他没有先走，她也没有。两个人都在月台上等到了最后。" },
+            { "speaker": "旁白", "text": "字写完了，天刚好亮。" }
+          ],
+          "next": "S2"
+        }
+      ]
+    },
+    {
+      "id": "S2",
+      "title": "第二章 · 夜的那一半",
+      "background": "shelter",
+      "entry_lines": {
+        "night": [
+          { "speaker": "旁白", "text": "同一段雨夜。林没有把录音机放进失物筐就走。" },
+          { "speaker": "林", "text": "我把磁带又听了一遍。雨声后面，还有半句话。" }
+        ],
+        "day": [
+          { "speaker": "旁白", "text": "同一个屋檐。许把明信片翻过来，又翻回去。" },
+          { "speaker": "许", "text": "如果那句话有后半句，它会藏在哪里？" }
+        ]
+      },
+      "objects": [
+        {
+          "id": "rain_tape",
+          "art": "recorder",
+          "pos": [700, 468],
+          "size": [170, 128],
+          "lens": "night",
+          "label": "倒带的后半句",
+          "requires": { "found_recorder": true },
+          "effects": { "heard_half": true },
+          "response": [
+            { "speaker": "录音", "text": "『……如果你先走，就把这个留给早上的人。告诉他，我不是不等。』" }
+          ],
+          "hint": "回到夜班视角，再听一次那台录音机。"
+        },
+        {
+          "id": "stars",
+          "art": "postcard",
+          "pos": [1010, 470],
+          "size": [160, 120],
+          "lens": "night",
+          "label": "月台另一侧",
+          "requires": { "heard_half": true },
+          "effects": { "saw_wait": true },
+          "response": [
+            { "speaker": "旁白", "text": "车票的终点站止于海城，可月台另一头，还有一班开回去的车。" },
+            { "speaker": "林", "text": "他等的不是车。他等的是有人替他把这句话说完。" }
+          ],
+          "hint": "听完录音里的后半句，再看那张车票指向哪里。"
+        },
+        {
+          "id": "window_day",
+          "art": "notice",
+          "pos": [980, 466],
+          "size": [164, 124],
+          "lens": "day",
+          "label": "窗上的水痕",
+          "requires": { "read_postcard": true },
+          "effects": { "saw_marks": true },
+          "response": [
+            { "speaker": "旁白", "text": "有人用手指在雾气上写过字，擦掉后留下四道浅痕。" },
+            { "speaker": "许", "text": "四道。像『等我』两个字被抹掉了。" }
+          ],
+          "hint": "早班看懂明信片之后，再看一眼窗户。"
+        },
+        {
+          "id": "mug_day",
+          "art": "cup",
+          "pos": [1240, 472],
+          "size": [150, 112],
+          "lens": "day",
+          "label": "第二只杯子",
+          "requires": { "saw_marks": true, "saw_wait": true },
+          "effects": { "found_second_cup": true },
+          "response": [
+            { "speaker": "旁白", "text": "失物筐底下还有一只干净的杯子。有人一直留着它，没有用过。" },
+            { "speaker": "许", "text": "留给还没来的人。原来这场换班，两个人都在等对方。" }
+          ],
+          "hint": "夜班看出『等』的含义，早班看见窗上的字，才能认出这只杯子。"
+        }
+      ],
+      "resolutions": [
+        {
+          "id": "complete",
+          "label": "把两半故事接起来",
+          "requires": { "saw_wait": true, "found_second_cup": true },
+          "effects": { "final_intent": "complete" },
+          "response": [
+            { "speaker": "旁白", "text": "夜的一半和早的一半，终于在同一张桌子上拼完整。" },
+            { "speaker": "许", "text": "现在我知道，该在哪一行落笔了。" }
+          ],
+          "next": "S3"
+        }
+      ]
+    },
+    {
+      "id": "S3",
+      "title": "第三章 · 交班",
+      "background": "riverside",
+      "entry_lines": {
+        "night": [
+          { "speaker": "旁白", "text": "末班车之前。林把录音机摆正，又拉开交班簿。" },
+          { "speaker": "林", "text": "我只能写一行。写什么，决定了早上的人会看见谁。" }
+        ],
+        "day": [
+          { "speaker": "旁白", "text": "天亮了。许合上明信片，握着笔。" },
+          { "speaker": "许", "text": "我只能续一行。续什么，决定了夜里的那句话有没有人接。" }
+        ]
+      },
+      "objects": [
+        {
+          "id": "empty_line",
+          "art": "notice",
+          "pos": [820, 462],
+          "size": [172, 130],
+          "lens": "night",
+          "label": "空着的那一行",
+          "requires": { "saw_wait": true },
+          "effects": { "saw_empty_line": true },
+          "response": [
+            { "speaker": "旁白", "text": "纸上只有一行空白。写一个名字太重，写一句谎话太轻。" }
+          ],
+          "hint": "你已经在第二章看懂了他等的是什么。"
+        },
+        {
+          "id": "tape_final",
+          "art": "recorder",
+          "pos": [1090, 466],
+          "size": [170, 128],
+          "lens": "night",
+          "label": "按下录音键",
+          "requires": { "saw_empty_line": true },
+          "effects": { "left_answer": true },
+          "response": [
+            { "speaker": "林", "text": "『我也没有先走。』他把这句话录在磁带最后。" },
+            { "speaker": "旁白", "text": "录完，他把机器放回原位，像什么都没发生。" }
+          ],
+          "hint": "先看清交班簿上那一行留给谁。"
+        },
+        {
+          "id": "pen_day",
+          "art": "key",
+          "pos": [1000, 470],
+          "size": [160, 120],
+          "lens": "day",
+          "label": "那支笔",
+          "requires": { "found_second_cup": true },
+          "effects": { "held_pen": true },
+          "response": [
+            { "speaker": "旁白", "text": "笔尖还留着昨夜的墨。只要接下去写，两个班次就会连成一句话。" }
+          ],
+          "hint": "早班认出第二只杯子之后，再拿起笔。"
+        },
+        {
+          "id": "listen_final",
+          "art": "headphones",
+          "pos": [1260, 466],
+          "size": [168, 126],
+          "lens": "day",
+          "label": "听磁带最后一句",
+          "requires": { "held_pen": true, "left_answer": true },
+          "effects": { "heard_answer": true },
+          "response": [
+            { "speaker": "录音", "text": "『我也没有先走。』" },
+            { "speaker": "许", "text": "……那这一行，我知道怎么写了。" }
+          ],
+          "hint": "夜班必须留下回答，早班才听得到它。"
+        }
+      ],
+      "resolutions": [
+        {
+          "id": "final_clear",
+          "label": "写：两个人都没有先走",
+          "requires": { "heard_answer": true },
+          "effects": { "final_intent": "clear" },
+          "response": [
+            { "speaker": "旁白", "text": "他把那句话写进交班簿，签上两个人的名字。" },
+            { "speaker": "旁白", "text": "下一个夜班来的时候，会知道这里曾经有人认真等过。" }
+          ],
+          "next": "E1"
+        },
+        {
+          "id": "final_plain",
+          "label": "只写：物品已清点",
+          "requires": { "saw_empty_line": true, "held_pen": true },
+          "effects": { "final_intent": "plain" },
+          "response": [
+            { "speaker": "旁白", "text": "他写下一行最安全的话，合上交班簿。" },
+            { "speaker": "旁白", "text": "有些话留在磁带里，刚好够两个人各自带走。" }
+          ],
+          "next": "E2"
+        }
+      ]
+    }
+  ],
+  "endings": {
+    "E1": {
+      "id": "E1",
+      "name": "结局一 · 接上班",
+      "background": "riverside",
+      "lines": [
+        { "speaker": "旁白", "text": "第二天，林没有在交班簿上看到自己的名字被改写。" },
+        { "speaker": "旁白", "text": "他只看到下面多了一行：『今早也没有先走。』" },
+        { "speaker": "旁白", "text": "河川站的灯，从此在两个班次之间一直亮着。" }
+      ]
+    },
+    "E2": {
+      "id": "E2",
+      "name": "结局二 · 物品已清点",
+      "background": "station",
+      "lines": [
+        { "speaker": "旁白", "text": "失物从来没有被认领。录音机还在桌子左边。" },
+        { "speaker": "旁白", "text": "但每个来接班的夜班，都会先按一次播放键。" },
+        { "speaker": "旁白", "text": "雨声之后，那句话一直在。" }
+      ]
+    }
+  }
+}
